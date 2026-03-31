@@ -508,6 +508,31 @@
 
     saveState();
 
+    /* Special keyword replies — checked before any API call */
+    const specialReplies = {
+      '王嘉浩': '王嘉浩生日快乐！',
+      '高美玉': '李昊龙永远爱你'
+    };
+    if (Object.prototype.hasOwnProperty.call(specialReplies, text)) {
+      const indicator = document.getElementById('typing-indicator');
+      if (indicator) indicator.remove();
+
+      const aiText = specialReplies[text];
+      const aiTime = getTimeString();
+      const aiTs   = Date.now();
+
+      conv.messages.push({ role: 'ai', text: aiText, time: aiTime, ts: aiTs });
+      conv.updatedAt = aiTs;
+
+      messagesEl.appendChild(buildMessageEl('ai', aiText, aiTime));
+      scrollToBottom();
+
+      saveState();
+      renderSidebar();
+      chatInputEl.focus();
+      return;
+    }
+
     /* AI reply via backend */
     fetch('/api/chat', {
       method: 'POST',
