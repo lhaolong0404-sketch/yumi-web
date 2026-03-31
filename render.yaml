@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: yumi-web
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # 在 Render 控制台手动填入，不写进代码

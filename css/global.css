@@ -1,0 +1,51 @@
+/* =============================================
+   global.css — 全局样式 / 变量 / 重置
+   影响所有页面。修改字体、颜色变量在这里。
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --color-bg:        #0a0a0a;
+  --color-bg-subtle: #111111;
+  --color-white:     #ffffff;
+  --color-text-dim:  rgba(255, 255, 255, 0.45);
+  --color-border:    rgba(255, 255, 255, 0.25);
+  --color-border-hover: rgba(255, 255, 255, 0.6);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  --transition-base: 0.2s ease;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  background: none;
+  border: none;
+}

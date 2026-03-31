@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p C:/Users/Alienware/Desktop/yumi-web/assets C:/Users/Alienware/Desktop/yumi-web/css C:/Users/Alienware/Desktop/yumi-web/js)",
+      "Bash(cp \"C:/Users/Alienware/Desktop/dog.png\" C:/Users/Alienware/Desktop/yumi-web/assets/dog.png)"
+    ]
+  }
+}
